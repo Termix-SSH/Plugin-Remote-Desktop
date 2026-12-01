@@ -144,6 +144,7 @@ function savedHostConfig(
 export interface GuacamoleAppHandle {
   disconnect: () => void;
   isConnected: () => boolean;
+  paste: (text: string) => void;
   /** The tab bar's refresh. The shell calls `refresh` on every tab switch. */
   reconnect: () => void;
 }
@@ -342,6 +343,7 @@ const GuacamoleAppInner = React.forwardRef<
   useImperativeHandle(ref, () => ({
     disconnect: () => displayRef.current?.disconnect(),
     isConnected: () => displayRef.current?.isConnected() === true,
+    paste: (text) => displayRef.current?.paste(text),
     reconnect: () => reconnectRef.current(),
   }));
 

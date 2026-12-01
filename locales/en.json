@@ -86,6 +86,7 @@
         "record": "Record",
         "monitors": "Monitors",
         "softKeyboard": "Keyboard",
+        "paste": "Paste",
         "viewOnly": "View only"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Recording (required)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Show keyboard",
+      "pasteUnavailable": "Could not read the clipboard. Focus the session and press your paste shortcut.",
       "viewOnlyOn": "View only is on. Click to send input again",
       "viewOnlyOff": "Turn on view only"
     },

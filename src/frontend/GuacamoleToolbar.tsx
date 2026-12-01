@@ -156,6 +156,7 @@ export const GuacamoleToolbar: React.FC<GuacamoleToolbarProps> = ({
         if (item.protocols && !item.protocols.includes(protocol)) return false;
         if (item.id === "files") return hasFilesystem && !!onToggleFileBrowser;
         if (item.id === "viewOnly") return !!onToggleViewOnly;
+        if (item.id === "paste") return !viewOnly;
         if (item.id === "record") return recording.available;
         if (item.id === "monitors") return (displays?.list.length ?? 0) > 1;
         if (item.id === "touchMode") {
@@ -171,6 +172,7 @@ export const GuacamoleToolbar: React.FC<GuacamoleToolbarProps> = ({
       hasFilesystem,
       onToggleFileBrowser,
       onToggleViewOnly,
+      viewOnly,
       touchMode,
       onTouchModeChange,
       displays,
@@ -358,6 +360,22 @@ export const GuacamoleToolbar: React.FC<GuacamoleToolbarProps> = ({
   };
 
   const runAction = (item: ToolbarItemInfo) => {
+    if (item.id === "paste") {
+      const display = displayRef.current;
+      if (!display?.isConnected()) return;
+      releaseLatched();
+      void (async () => {
+        try {
+          const text = window.electronClipboard
+            ? await window.electronClipboard.readText()
+            : await navigator.clipboard.readText();
+          if (text && displayRef.current === display) display.paste(text);
+        } catch {
+          toast.error(t("remoteDesktop.toolbar.pasteUnavailable"));
+        }
+      })();
+      return;
+    }
     if (item.id === "logoff") {
       void signOut();
       return;
