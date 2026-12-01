@@ -2,6 +2,10 @@
 
 ## 1.4.4
 
+### Fixed
+
+- Setup no longer asks for guacd when remote desktop runs built in, for example with REMOTE_DESKTOP_ENGINE=builtin
+
 ## 1.4.3
 
 ### Added

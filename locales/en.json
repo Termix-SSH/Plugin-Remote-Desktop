@@ -379,6 +379,7 @@
   },
   "onboarding": {
     "guacdTitle": "Set up remote desktop",
+    "guacdBuiltin": "Remote desktop runs built into Termix, so there is nothing to set up here.",
     "guacdIntro": "Remote desktop is set to use your own guacd. Check that it answers, or point Termix at it.",
     "guacdChecking": "Looking for guacd",
     "guacdConnected": "guacd is running at {{address}}",
