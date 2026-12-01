@@ -115,8 +115,8 @@
     },
     "WS /plugin-ws/remote-desktop/moonlight/web/api/host/stream/web_socket": {
       "access": "public",
-      "allowed": "any",
-      "note": "The ticket a Moonlight launch hands out is the login; the test data has no Moonlight PC to launch, so every caller gets 403"
+      "expect": { "anon": "refuse" },
+      "note": "The ticket a Moonlight launch hands out is the login, so a caller without one is refused; the test data has no Moonlight PC to launch"
     }
   }
 }
