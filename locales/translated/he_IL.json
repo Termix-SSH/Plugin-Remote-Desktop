@@ -86,6 +86,7 @@
         "record": "הקלט",
         "monitors": "מסכים",
         "softKeyboard": "מקלדת",
+        "paste": "הדבק",
         "viewOnly": "צפייה בלבד"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "הקלטה (חובה)",
       "monitor": "מסך {{number}}",
       "showKeyboard": "הצג מקלדת",
+      "pasteUnavailable": "לא ניתן לקרוא את הלוח. ממוקם בחלון ההפעלה ולחץ על קיצור המקשים להדבקה.",
       "viewOnlyOn": "מצב צפייה בלבד פעיל. לחץ כדי לשלוח קלט שוב",
       "viewOnlyOff": "הפעל צפייה בלבד"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "הגדר שולחן עבודה מרוחק",
+    "guacdBuiltin": "שולחן עבודה מרוחק מובנה ב-Termix, כך שאין צורך בהגדרות כאן.",
     "guacdIntro": "שולחן העבודה המרוחק מוגדר להשתמש ב-guacd שלך. וודא שהוא מגיב, או ציין ל-Termix היכן הוא ממוקם.",
     "guacdChecking": "מחפש guacd",
     "guacdConnected": "guacd פועל ב-{{address}}",

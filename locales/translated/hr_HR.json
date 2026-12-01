@@ -86,6 +86,7 @@
         "record": "Snimanje",
         "monitors": "Monitori",
         "softKeyboard": "Tipkovnica",
+        "paste": "Zalijepi",
         "viewOnly": "Samo za pregled"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Snimanje (obavezno)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Prikaži tipkovnicu",
+      "pasteUnavailable": "Nije moguće pročitati međuspremnik. Fokusi se na sesiju i pritisni prečicu za lijepljenje.",
       "viewOnlyOn": "Način samo za pregled je uključen. Kliknite za ponovno slanje unosa",
       "viewOnlyOff": "Uključi način samo za pregled"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Postavite udaljeni desktop",
+    "guacdBuiltin": "Udaljeni radni stol je ugrađen u Termix, pa ovdje nema ništa za postaviti.",
     "guacdIntro": "Udaljeni zaslon je postavljen na korištenje vašeg vlastitog guacd poslužitelja. Provjerite odgovara li ili uperite Termix na njega.",
     "guacdChecking": "Traženje guacd",
     "guacdConnected": "guacd radi na {{address}}",

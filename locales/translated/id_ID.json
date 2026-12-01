@@ -86,6 +86,7 @@
         "record": "Rekam",
         "monitors": "Monitor",
         "softKeyboard": "Papan Ketik",
+        "paste": "Tempel",
         "viewOnly": "Hanya lihat"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Perekaman (wajib)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Tampilkan papan ketik",
+      "pasteUnavailable": "Tidak dapat membaca papan klip. Fokuskan sesi dan tekan pintasan tempel Anda.",
       "viewOnlyOn": "Hanya lihat aktif. Klik untuk mengirim input lagi",
       "viewOnlyOff": "Aktifkan hanya lihat"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Siapkan desktop jarak jauh",
+    "guacdBuiltin": "Remote desktop berjalan bawaan di Termix, jadi tidak ada yang perlu diatur di sini.",
     "guacdIntro": "Desktop jarak jauh diatur untuk menggunakan guacd Anda sendiri. Pastikan ia merespons, atau arahkan Termix ke sana.",
     "guacdChecking": "Mencari guacd",
     "guacdConnected": "guacd sedang berjalan di {{address}}",

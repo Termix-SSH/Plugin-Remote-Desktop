@@ -86,6 +86,7 @@
         "record": "錄製",
         "monitors": "顯示器",
         "softKeyboard": "鍵盤",
+        "paste": "貼上",
         "viewOnly": "唯讀"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "錄製（強制）",
       "monitor": "顯示器 {{number}}",
       "showKeyboard": "顯示鍵盤",
+      "pasteUnavailable": "無法讀取剪貼簿。請聚焦至工作階段，並按下您的貼上快捷鍵。",
       "viewOnlyOn": "唯讀模式已開啟。按一下以恢復傳送輸入",
       "viewOnlyOff": "開啟唯讀模式"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "設定遠端桌面",
+    "guacdBuiltin": "遠端桌面已內建於 Termix 中，因此無需在此進行任何設定。",
     "guacdIntro": "遠端桌面已設定為使用您自己的 guacd。請確認其可正常回應，或將 Termix 指向該 guacd。",
     "guacdChecking": "正在尋找 guacd",
     "guacdConnected": "guacd 正在 {{address}} 執行",

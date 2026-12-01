@@ -86,6 +86,7 @@
         "record": "Nahrávat",
         "monitors": "Monitory",
         "softKeyboard": "Klávesnice",
+        "paste": "Vložit",
         "viewOnly": "Pouze pro zobrazení"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Nahrávání (povinné)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Zobrazit klávesnici",
+      "pasteUnavailable": "Nelze přečíst schránku. Zaměřte relaci a stiskněte klávesovou zkratku pro vložení.",
       "viewOnlyOn": "Režim pouze pro zobrazení je zapnutý. Kliknutím znovu povolíte odesílání vstupů.",
       "viewOnlyOff": "Zapnout režim pouze pro zobrazení"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Nastavit vzdálenou plochu",
+    "guacdBuiltin": "Vzdálená plocha je součástí Termix, takže zde není třeba nic nastavovat.",
     "guacdIntro": "Vzdálená plocha je nastavena na použití vašeho vlastního guacd. Ověřte, zda odpovídá, nebo Termixu uveďte jeho adresu.",
     "guacdChecking": "Vyhledávání guacd",
     "guacdConnected": "guacd běží na adrese {{address}}",

@@ -1,5 +1,7 @@
 const DEFAULT_RDP_DPI = 96;
 const MAX_DEVICE_PIXEL_RATIO = 3;
+const RDP_MIN_DIMENSION = 200;
+const RDP_MAX_DIMENSION = 8192;
 
 /**
  * Reads a guacamoleConfig display field. The UI stores these as strings, and
@@ -41,16 +43,27 @@ export function getGuacamoleDisplaySize(
         )
       : 1;
 
-  const size = {
-    width: Math.max(1, Math.round(cssWidth * pixelRatio)),
-    height: Math.max(1, Math.round(cssHeight * pixelRatio)),
-    pixelRatio,
-  };
+  const rawWidth = Math.max(1, Math.round(cssWidth * pixelRatio));
+  const rawHeight = Math.max(1, Math.round(cssHeight * pixelRatio));
 
-  if (!isRdp) return size;
+  if (!isRdp) {
+    return {
+      width: rawWidth,
+      height: rawHeight,
+      pixelRatio,
+    };
+  }
 
+  // MS-RDPBCGR / MS-RDPEDISP require monitor dimensions in [200, 8192] and an
+  // even desktop width (GNOME Remote Desktop rejects odd widths on connect).
+  const width =
+    Math.max(RDP_MIN_DIMENSION, Math.min(RDP_MAX_DIMENSION, rawWidth)) & ~1;
+  const height = Math.max(
+    RDP_MIN_DIMENSION,
+    Math.min(RDP_MAX_DIMENSION, rawHeight),
+  );
   const baseDpi = hasDpi ? configuredDpi : DEFAULT_RDP_DPI;
-  return { ...size, dpi: Math.round(baseDpi * pixelRatio) };
+  return { width, height, pixelRatio, dpi: Math.round(baseDpi * pixelRatio) };
 }
 
 /** About the width of a scrollbar, in CSS pixels. */

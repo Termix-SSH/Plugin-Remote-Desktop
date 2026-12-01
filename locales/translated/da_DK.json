@@ -86,6 +86,7 @@
         "record": "Optag",
         "monitors": "Skærme",
         "softKeyboard": "Tastatur",
+        "paste": "Indsæt",
         "viewOnly": "Kun visning"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Optagelse (påkrævet)",
       "monitor": "Skærm {{number}}",
       "showKeyboard": "Vis tastatur",
+      "pasteUnavailable": "Kunne ikke læse udklipsholderen. Fokuser på sessionen og tryk på din genvejstast til indsæt.",
       "viewOnlyOn": "Kun visning er slået til. Klik for at sende input igen",
       "viewOnlyOff": "Slå kun visning til"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Opsæt fjernskrivebord",
+    "guacdBuiltin": "Fjernskrivebord kører indbygget i Termix, så der er intet at konfigurere her.",
     "guacdIntro": "Fjernskrivebord er indstillet til at bruge din egen guacd. Tjek, at den svarer, eller peg Termix på den.",
     "guacdChecking": "Søger efter guacd",
     "guacdConnected": "guacd kører på {{address}}",

@@ -86,6 +86,7 @@
         "record": "Nagrywaj",
         "monitors": "Monitory",
         "softKeyboard": "Klawiatura",
+        "paste": "Wklej",
         "viewOnly": "Tylko do podglądu"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Nagrywanie (wymagane)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Pokaż klawiaturę",
+      "pasteUnavailable": "Nie udało się odczytać schowka. Skup się na sesji i naciśnij skrót klawiszowy do wklejania.",
       "viewOnlyOn": "Tryb tylko do podglądu jest włączony. Kliknij, aby ponownie wysyłać dane wejściowe.",
       "viewOnlyOff": "Włącz tryb tylko do podglądu"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Skonfiguruj zdalny pulpit",
+    "guacdBuiltin": "Zdalny pulpit działa wbudowany w Termix, więc nie ma tu nic do konfiguracji.",
     "guacdIntro": "Zdalny pulpit jest skonfigurowany do używania własnego guacd. Sprawdź, czy odpowiada, lub wskaż Termixowi jego adres.",
     "guacdChecking": "Szukam guacd",
     "guacdConnected": "guacd działa pod adresem {{address}}",

@@ -86,6 +86,7 @@
         "record": "Registra",
         "monitors": "Monitor",
         "softKeyboard": "Tastiera",
+        "paste": "Incolla",
         "viewOnly": "Sola visualizzazione"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Registrazione (obbligatoria)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Mostra tastiera",
+      "pasteUnavailable": "Impossibile leggere gli appunti. Metti a fuoco la sessione e premi la scorciatoia per l'incolla.",
       "viewOnlyOn": "Sola visualizzazione attiva. Clicca per inviare nuovamente l'input",
       "viewOnlyOff": "Attiva sola visualizzazione"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Configura il desktop remoto",
+    "guacdBuiltin": "Il desktop remoto è integrato in Termix, quindi non c'è nulla da configurare qui.",
     "guacdIntro": "Il desktop remoto è impostato per usare il tuo guacd personale. Verifica che risponda o indica a Termix dove trovarlo.",
     "guacdChecking": "Ricerca di guacd",
     "guacdConnected": "guacd è in esecuzione su {{address}}",

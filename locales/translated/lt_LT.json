@@ -86,6 +86,7 @@
         "record": "Įrašyti",
         "monitors": "Monitoriai",
         "softKeyboard": "Klaviatūra",
+        "paste": "Įklijuoti",
         "viewOnly": "Tik peržiūra"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Įrašymas (privaloma)",
       "monitor": "Monitorius {{number}}",
       "showKeyboard": "Rodyti klaviatūrą",
+      "pasteUnavailable": "Nepavyko nuskaityti iškarpinės. Pasirinkite sesiją ir paspauskite įklijimo klavišų kombinaciją.",
       "viewOnlyOn": "Įjungta tik peržiūra. Spustelėkite, kad vėl siųstumėte įvesčius",
       "viewOnlyOff": "Įjungti tik peržiūrą"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Sukonfigūruoti nuotolinį darbalaukį",
+    "guacdBuiltin": "Nuotolinis darbalaukis veikia integruotai su Termix, todėl čia nieko nereikia konfigūruoti.",
     "guacdIntro": "Nuotoliniam darbalaukiui nustatyta naudoti jūsų paties guacd. Patikrinkite, ar jis atsako, arba nurodykite Termix, kur jį rasti.",
     "guacdChecking": "Ieškoma guacd",
     "guacdConnected": "guacd veikia adresu {{address}}",

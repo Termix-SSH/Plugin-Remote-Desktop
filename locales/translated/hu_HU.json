@@ -86,6 +86,7 @@
         "record": "Felvétel",
         "monitors": "Monitorok",
         "softKeyboard": "Billentyűzet",
+        "paste": "Beillesztés",
         "viewOnly": "Csak megtekintés"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Felvétel (kötelező)",
       "monitor": "{{number}}. monitor",
       "showKeyboard": "Billentyűzet megjelenítése",
+      "pasteUnavailable": "Nem sikerült beolvasni a vágólap tartalmát. Kattintson a munkamenetre, majd nyomja meg a beillesztés gyorsbillentyűjét.",
       "viewOnlyOn": "Csak megtekintés mód bekapcsolva. Kattintson ide a bemenet újraküldéséhez",
       "viewOnlyOff": "Csak megtekintés mód bekapcsolása"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Távoli asztal beállítása",
+    "guacdBuiltin": "A távoli asztal funkció a Termixbe van építve, így itt nincs beállítandó.",
     "guacdIntro": "A távoli asztal beállítása a saját guacd szolgáltatását használja. Ellenőrizze, hogy válaszol-e, vagy állítsa be a Termix számára.",
     "guacdChecking": "guacd keresése",
     "guacdConnected": "A guacd fut a(z) {{address}} címen",

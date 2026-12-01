@@ -86,6 +86,7 @@
         "record": "录制",
         "monitors": "显示器",
         "softKeyboard": "键盘",
+        "paste": "粘贴",
         "viewOnly": "仅查看"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "录制（强制）",
       "monitor": "显示器 {{number}}",
       "showKeyboard": "显示键盘",
+      "pasteUnavailable": "无法读取剪贴板。请聚焦会话并按下粘贴快捷键。",
       "viewOnlyOn": "已启用仅查看模式。点击以恢复发送输入。",
       "viewOnlyOff": "启用仅查看模式"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "设置远程桌面",
+    "guacdBuiltin": "远程桌面功能已内置于 Termix，因此此处无需任何设置。",
     "guacdIntro": "远程桌面设置为使用您自己的 guacd。请检查其是否响应，或为 Termix 指定其地址。",
     "guacdChecking": "正在查找 guacd",
     "guacdConnected": "guacd 正在 {{address}} 运行",

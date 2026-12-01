@@ -86,6 +86,7 @@
         "record": "Ghi lại",
         "monitors": "Màn hình",
         "softKeyboard": "Bàn phím",
+        "paste": "Dán",
         "viewOnly": "Chỉ xem"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Đang ghi (bắt buộc)",
       "monitor": "Màn hình {{number}}",
       "showKeyboard": "Hiển thị bàn phím",
+      "pasteUnavailable": "Không thể đọc khay nhớ tạm. Hãy tập trung vào phiên làm việc và nhấn phím tắt dán.",
       "viewOnlyOn": "Chế độ chỉ xem đang bật. Nhấp để gửi đầu vào trở lại",
       "viewOnlyOff": "Bật chế độ chỉ xem"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Cài đặt màn hình từ xa",
+    "guacdBuiltin": "Màn hình từ xa được tích hợp sẵn trong Termix, nên không cần thiết lập gì thêm ở đây.",
     "guacdIntro": "Màn hình từ xa được cấu hình để sử dụng guacd của riêng bạn. Hãy kiểm tra xem nó có phản hồi không, hoặc chỉ Termix đến nó.",
     "guacdChecking": "Đang tìm guacd",
     "guacdConnected": "guacd đang chạy tại {{address}}",

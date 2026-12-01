@@ -86,6 +86,7 @@
         "record": "Enregistra",
         "monitors": "Monitors",
         "softKeyboard": "Teclat",
+        "paste": "Enganxa",
         "viewOnly": "Només visualització"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Gravació (obligatòria)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Mostra el teclat",
+      "pasteUnavailable": "No s'ha pogut llegir el porta-retalls. Fes clic a la sessió i prem la drecera per enganxar.",
       "viewOnlyOn": "La visualització només està activada. Feu clic per tornar a enviar les accions.",
       "viewOnlyOff": "Activa la visualització només"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Configurar l'escriptori remot",
+    "guacdBuiltin": "L'escriptori remot s'executa integrat a Termix, per la qual cosa no cal configurar res aquí.",
     "guacdIntro": "L'escriptori remot està configurat per utilitzar el teu propi guacd. Comproveu que respon o indiqueu-lo a Termix.",
     "guacdChecking": "Cercant guacd",
     "guacdConnected": "guacd s'està executant a {{address}}",

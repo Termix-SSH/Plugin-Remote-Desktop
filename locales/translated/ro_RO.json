@@ -86,6 +86,7 @@
         "record": "Înregistrare",
         "monitors": "Monitoare",
         "softKeyboard": "Tastatură",
+        "paste": "Lipește",
         "viewOnly": "Doar vizualizare"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Înregistrare (obligatorie)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Afișează tastatura",
+      "pasteUnavailable": "Nu s-a putut citi clipboard-ul. Focalizează sesiunea și apasă combinația de taste pentru lipire.",
       "viewOnlyOn": "Modul doar vizualizare este activat. Faceți clic pentru a trimite din nou intrări.",
       "viewOnlyOff": "Activează modul doar vizualizare"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Configurează desktopul remote",
+    "guacdBuiltin": "Desktopul remote rulează integrat în Termix, deci nu este nimic de configurat aici.",
     "guacdIntro": "Desktopul remote este configurat să folosească propriul dvs. guacd. Verificați dacă răspunde sau indicați-i Termix unde se află.",
     "guacdChecking": "Se caută guacd",
     "guacdConnected": "guacd rulează la {{address}}",

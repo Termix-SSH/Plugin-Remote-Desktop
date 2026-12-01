@@ -86,6 +86,7 @@
         "record": "Spela in",
         "monitors": "Skärmar",
         "softKeyboard": "Tangentbord",
+        "paste": "Klistra in",
         "viewOnly": "Endast visning"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Inspelning (obligatoriskt)",
       "monitor": "Skärm {{number}}",
       "showKeyboard": "Visa tangentbord",
+      "pasteUnavailable": "Kunde inte läsa ur urklipp. Fokusera sessionen och tryck på din genväg för att klistra in.",
       "viewOnlyOn": "Endast visning är på. Klicka för att skicka indata igen",
       "viewOnlyOff": "Aktivera endast visning"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Ställ in fjärrskrivbord",
+    "guacdBuiltin": "Fjärrskrivbordet är inbyggt i Termix, så det finns inget att konfigurera här.",
     "guacdIntro": "Fjärrskrivbord är inställt på att använda din egen guacd. Kontrollera att den svarar, eller peka ut den för Termix.",
     "guacdChecking": "Söker efter guacd",
     "guacdConnected": "guacd körs på {{address}}",

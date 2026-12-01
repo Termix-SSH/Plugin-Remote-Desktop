@@ -86,6 +86,7 @@
         "record": "Snemanje",
         "monitors": "Zasloni",
         "softKeyboard": "Tipkovnica",
+        "paste": "Prilepi",
         "viewOnly": "Samo za ogled"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Snemanje (obvezno)",
       "monitor": "Zaslon {{number}}",
       "showKeyboard": "Prikaži tipkovnico",
+      "pasteUnavailable": "Odstranjevanja odrezka ni bilo mogoče prebrati. Osredotočite se na sejo in pritisnite bližnjico za lepljenje.",
       "viewOnlyOn": "Način samo za ogled je vklopljen. Kliknite za ponovno pošiljanje ukazov.",
       "viewOnlyOff": "Vklopi način samo za ogled"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Nastavitev oddaljene namizne površine",
+    "guacdBuiltin": "Daljinska namizna aplikacija je vgrajena v Termix, zato tukaj ni ničesar za nastaviti.",
     "guacdIntro": "Oddaljena namizna povezava je nastavljena na uporabo vašega lastnega guacd. Preverite, ali odziva, ali pa Termix usmerite nanj.",
     "guacdChecking": "Iskanje guacd",
     "guacdConnected": "guacd teče na naslovu {{address}}",

@@ -86,6 +86,7 @@
         "record": "Ta opp",
         "monitors": "Skjermer",
         "softKeyboard": "Tastatur",
+        "paste": "Lim inn",
         "viewOnly": "Kun visning"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Opptak (påkrevd)",
       "monitor": "Skjerm {{number}}",
       "showKeyboard": "Vis tastatur",
+      "pasteUnavailable": "Kunne ikke lese utklippstavlen. Fokuser på økten og trykk på snarveien for å lime inn.",
       "viewOnlyOn": "Kun visning er på. Klikk for å sende inndata igjen",
       "viewOnlyOff": "Aktiver kun visning"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Sett opp fjernskrivebord",
+    "guacdBuiltin": "Fjernskrivebord kjører innebygget i Termix, så det er ingenting å konfigurere her.",
     "guacdIntro": "Fjernskrivebord er satt til å bruke din egen guacd. Sjekk at den svarer, eller pek Termix mot den.",
     "guacdChecking": "Søker etter guacd",
     "guacdConnected": "guacd kjører på {{address}}",

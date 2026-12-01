@@ -86,6 +86,7 @@
         "record": "Ierakstīt",
         "monitors": "Monitori",
         "softKeyboard": "Tastatūra",
+        "paste": "Ielīmēt",
         "viewOnly": "Tikai skatīties"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Ierakstīšana (obligāti)",
       "monitor": "Monitors {{number}}",
       "showKeyboard": "Rādīt tastatūru",
+      "pasteUnavailable": "Neizdevās izlasīt starpliktuvi. Fokussējieties uz sesiju un nospiediet savu ielīmēšanas saīsnes taustiņu.",
       "viewOnlyOn": "Režīms „Tikai skatīties” ir ieslēgts. Noklikšķiniet, lai atkal nosūtītu ievadi",
       "viewOnlyOff": "Ieslēgt režīmu „Tikai skatīties”"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Iestatīt attālo darbvirsma",
+    "guacdBuiltin": "Tālvadības darbvirsma ir iebūvēta Termix, tāpēc šeit nav ko iestatīt.",
     "guacdIntro": "Attālā darbvirsmas savienojums ir iestatīts izmantot jūsu paša guacd. Pārbaudiet, vai tas reaģē, vai norādiet Termix uz tā atrašanās vietu.",
     "guacdChecking": "Meklē guacd",
     "guacdConnected": "guacd darbojas adresē {{address}}",

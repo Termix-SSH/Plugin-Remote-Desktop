@@ -86,6 +86,7 @@
         "record": "Grabar",
         "monitors": "Monitores",
         "softKeyboard": "Teclado",
+        "paste": "Pegar",
         "viewOnly": "Solo lectura"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Grabación (obligatoria)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Mostrar teclado",
+      "pasteUnavailable": "No se ha podido leer el portapapeles. Pon el foco en la sesión y pulsa el atajo de teclado para pegar.",
       "viewOnlyOn": "La vista de solo lectura está activada. Haz clic para volver a enviar la entrada",
       "viewOnlyOff": "Activar solo lectura"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Configurar escritorio remoto",
+    "guacdBuiltin": "El escritorio remoto se ejecuta integrado en Termix, por lo que no hay nada que configurar aquí.",
     "guacdIntro": "El escritorio remoto está configurado para usar tu propio guacd. Comprueba que responde o indica a Termix dónde está.",
     "guacdChecking": "Buscando guacd",
     "guacdConnected": "guacd está ejecutándose en {{address}}",

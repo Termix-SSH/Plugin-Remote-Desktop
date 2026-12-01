@@ -86,6 +86,7 @@
         "record": "Kaydet",
         "monitors": "Monitörler",
         "softKeyboard": "Klavye",
+        "paste": "Yapıştır",
         "viewOnly": "Saltık görüntüleme"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Kayıt (zorunlu)",
       "monitor": "Monitör {{number}}",
       "showKeyboard": "Klavyeyi göster",
+      "pasteUnavailable": "Panodan okunamadı. Oturuma odaklanın ve yapıştırma kısayolunuzu kullanın.",
       "viewOnlyOn": "Salt görüntüleme açık. Girişi tekrar göndermek için tıklayın",
       "viewOnlyOff": "Salt görüntülemeyi aç"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Uzaktan masaüstünü kurun",
+    "guacdBuiltin": "Uzak masaüstü Termix ile birlikte dahili olarak çalışır, bu nedenle burada kurulacak bir şey yoktur.",
     "guacdIntro": "Uzak masaüstü, kendi guacd'nizi kullanacak şekilde ayarlandı. Yanıt verdiğini kontrol edin veya Termix'i ona yönlendirin.",
     "guacdChecking": "guacd aranıyor",
     "guacdConnected": "guacd {{address}} adresinde çalışıyor",

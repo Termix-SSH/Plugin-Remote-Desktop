@@ -86,6 +86,7 @@
         "record": "Enregistrer",
         "monitors": "Écrans",
         "softKeyboard": "Clavier",
+        "paste": "Coller",
         "viewOnly": "Lecture seule"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Enregistrement (obligatoire)",
       "monitor": "Écran {{number}}",
       "showKeyboard": "Afficher le clavier",
+      "pasteUnavailable": "Impossible de lire le presse-papiers. Mettez la session au premier plan et utilisez votre raccourci de collage.",
       "viewOnlyOn": "Lecture seule activée. Cliquez pour réactiver l'envoi des entrées",
       "viewOnlyOff": "Activer la lecture seule"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Configurer le bureau à distance",
+    "guacdBuiltin": "Le bureau distant est intégré à Termix, il n'y a donc rien à configurer ici.",
     "guacdIntro": "Le bureau à distance est configuré pour utiliser votre propre guacd. Vérifiez qu'il répond, ou indiquez-le à Termix.",
     "guacdChecking": "Recherche de guacd",
     "guacdConnected": "guacd est en cours d'exécution à l'adresse {{address}}",

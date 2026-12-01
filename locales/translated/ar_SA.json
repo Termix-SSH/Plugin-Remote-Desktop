@@ -86,6 +86,7 @@
         "record": "تسجيل",
         "monitors": "الشاشات",
         "softKeyboard": "لوحة المفاتيح",
+        "paste": "لصق",
         "viewOnly": "عرض فقط"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "التسجيل (إلزامي)",
       "monitor": "الشاشة {{number}}",
       "showKeyboard": "إظهار لوحة المفاتيح",
+      "pasteUnavailable": "تعذر قراءة الحافظة. قم بتركيز الجلسة واضغط على اختصار اللصق الخاص بك.",
       "viewOnlyOn": "وضع العرض فقط مفعّل. انقر لإعادة إرسال المدخلات",
       "viewOnlyOff": "تفعيل وضع العرض فقط"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "إعداد سطح المكتب البعيد",
+    "guacdBuiltin": "يعمل سطح المكتب عن بُعد مدمجًا داخل Termix، لذا لا يوجد شيء لإعداده هنا.",
     "guacdIntro": "تم ضبط سطح المكتب عن بُعد لاستخدام guacd الخاص بك. تأكد من أنه يستجيب، أو وجه Termix إليه.",
     "guacdChecking": "البحث عن guacd",
     "guacdConnected": "guacd يعمل على {{address}}",

@@ -86,6 +86,7 @@
         "record": "録画",
         "monitors": "モニター",
         "softKeyboard": "キーボード",
+        "paste": "貼り付け",
         "viewOnly": "閲覧のみ"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "録画（必須）",
       "monitor": "モニター {{number}}",
       "showKeyboard": "キーボードを表示",
+      "pasteUnavailable": "クリップボードを読み取れませんでした。セッションにフォーカスを当てて、貼り付けのショートカットキーを押してください。",
       "viewOnlyOn": "閲覧のみが有効です。クリックして入力を再開します",
       "viewOnlyOff": "閲覧のみを有効にする"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "リモートデスクトップの設定",
+    "guacdBuiltin": "リモートデスクトップは Termix に組み込まれているため、ここで設定する必要はありません。",
     "guacdIntro": "リモートデスクトップは独自の guacd を使用するよう設定されています。応答があることを確認するか、Termix で guacd を指定してください。",
     "guacdChecking": "guacd を検索中",
     "guacdConnected": "guacd は {{address}} で実行されています",

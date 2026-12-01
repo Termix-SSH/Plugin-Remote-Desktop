@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.4
+
+### Added
+
+- Paste clipboard text from the session toolbar or with Shift+Insert
+
+### Fixed
+
+- Moonlight tab loads its stream page through Termix again instead of failing with a 401
+- Setup no longer asks for guacd when remote desktop runs built in, for example with REMOTE_DESKTOP_ENGINE=builtin
+- The RustDesk setting for unencrypted direct connections is saved with the host
+- RDP uses even monitor widths within the protocol's display size limits
+
 ## 1.4.3
 
 ### Added

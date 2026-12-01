@@ -86,6 +86,7 @@
         "record": "Gravar",
         "monitors": "Monitores",
         "softKeyboard": "Teclado",
+        "paste": "Colar",
         "viewOnly": "Apenas visualização"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Gravação (obrigatória)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Mostrar teclado",
+      "pasteUnavailable": "Não foi possível ler a área de transferência. Coloque o foco na sessão e prima o atalho de colar.",
       "viewOnlyOn": "Apenas visualização está ativo. Clique para voltar a enviar entrada",
       "viewOnlyOff": "Ativar apenas visualização"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Configurar ambiente de trabalho remoto",
+    "guacdBuiltin": "O ambiente de desktop remoto está integrado no Termix, por isso não é necessário configurar nada aqui.",
     "guacdIntro": "A área de trabalho remota está configurada para usar o seu próprio guacd. Verifique se está a responder ou indique o endereço ao Termix.",
     "guacdChecking": "A procurar guacd",
     "guacdConnected": "O guacd está a correr em {{address}}",

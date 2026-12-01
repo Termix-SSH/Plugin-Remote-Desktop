@@ -86,6 +86,7 @@
         "record": "Nauhoita",
         "monitors": "Näytöt",
         "softKeyboard": "Näppäimistö",
+        "paste": "Liitä",
         "viewOnly": "Vain katselu"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Tallennus (pakollinen)",
       "monitor": "Näyttö {{number}}",
       "showKeyboard": "Näytä näppäimistö",
+      "pasteUnavailable": "Leikepöydän lukeminen epäonnistui. Anna istunnolle fokus ja paina liittämisen pikanäppäintä.",
       "viewOnlyOn": "Vain katselu on päällä. Napsauta lähettääksesi syötteet uudelleen.",
       "viewOnlyOff": "Ota vain katselu käyttöön"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Määritä etätyöpöytä",
+    "guacdBuiltin": "Kaukokatselu on Termixissä sisäänrakennettu, joten täällä ei tarvitse tehdä asetuksia.",
     "guacdIntro": "Etätyöpöytä on asetettu käyttämään omaa guacd-palvelinta. Varmista, että se vastaa, tai osoita Termix palvelimeen.",
     "guacdChecking": "Etsitään guacd-palvelinta",
     "guacdConnected": "guacd on käynnissä osoitteessa {{address}}",

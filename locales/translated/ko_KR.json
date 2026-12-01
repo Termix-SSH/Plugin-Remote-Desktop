@@ -86,6 +86,7 @@
         "record": "녹화",
         "monitors": "모니터",
         "softKeyboard": "키보드",
+        "paste": "붙여넣기",
         "viewOnly": "읽기 전용"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "녹화 (필수)",
       "monitor": "모니터 {{number}}",
       "showKeyboard": "키보드 표시",
+      "pasteUnavailable": "클립보드를 읽을 수 없습니다. 세션에 포커스를 맞추고 붙여넣기 단축키를 누르세요.",
       "viewOnlyOn": "읽기 전용이 활성화되었습니다. 다시 입력하려면 클릭하세요.",
       "viewOnlyOff": "읽기 전용 활성화"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "원격 데스크톱 설정",
+    "guacdBuiltin": "원격 데스크톱은 Termix에 내장되어 있으므로 여기서 설정할 필요가 없습니다.",
     "guacdIntro": "원격 데스크톱이 자체 guacd를 사용하도록 설정되었습니다. guacd가 응답하는지 확인하거나 Termix에서 해당 guacd를 지정하세요.",
     "guacdChecking": "guacd 찾는 중",
     "guacdConnected": "guacd가 {{address}}에서 실행 중입니다",

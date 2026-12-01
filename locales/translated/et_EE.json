@@ -86,6 +86,7 @@
         "record": "Salvesta",
         "monitors": "Monitorid",
         "softKeyboard": "Klaviatuur",
+        "paste": "Kleebi",
         "viewOnly": "Ainult vaatamine"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Salvestamine (kohustuslik)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Kuva klaviatuur",
+      "pasteUnavailable": "Lõikelaua lugemine ei õnnestunud. Fookuse sessioonile ja vajuta oma kleepimise kiirklahvi.",
       "viewOnlyOn": "Ainult vaatamine on sisse lülitatud. Klõpsake, et sisendit uuesti saata",
       "viewOnlyOff": "Lülita sisse ainult vaatamine"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Kaugtöölaua seadistamine",
+    "guacdBuiltin": "Kauglaupakett töötab Termixi sees, seega pole siin midagi seadistada.",
     "guacdIntro": "Kaugtöölauda seadistuses on määratud kasutama oma guacd-teenust. Veendu, et see vastab, või määra Termixile selle asukoht.",
     "guacdChecking": "guacd-i otsimine",
     "guacdConnected": "guacd töötab aadressil {{address}}",

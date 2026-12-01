@@ -86,6 +86,7 @@
         "record": "Opnemen",
         "monitors": "Monitors",
         "softKeyboard": "Toetsenbord",
+        "paste": "Plakken",
         "viewOnly": "Alleen bekijken"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Opname (verplicht)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Toetsenbord tonen",
+      "pasteUnavailable": "Het klembord kon niet worden gelezen. Zet de focus op de sessie en druk op uw sneltoets voor plakken.",
       "viewOnlyOn": "Alleen bekijken is ingeschakeld. Klik om input weer te verzenden",
       "viewOnlyOff": "Alleen bekijken inschakelen"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Extern bureaublad instellen",
+    "guacdBuiltin": "Remote desktop is ingebouwd in Termix, dus er is hier niets in te stellen.",
     "guacdIntro": "Remote Desktop is ingesteld op het gebruik van je eigen guacd. Controleer of deze reageert, of wijs Termix naar deze.",
     "guacdChecking": "Zoeken naar guacd",
     "guacdConnected": "guacd draait op {{address}}",

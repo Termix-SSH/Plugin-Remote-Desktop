@@ -86,6 +86,7 @@
         "record": "Aufnahme",
         "monitors": "Monitore",
         "softKeyboard": "Tastatur",
+        "paste": "Einfügen",
         "viewOnly": "Nur anzeigen"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Aufzeichnung (obligatorisch)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Tastatur anzeigen",
+      "pasteUnavailable": "Die Zwischenablage konnte nicht gelesen werden. Fokussieren Sie die Sitzung und drücken Sie Ihre Tastenkombination zum Einfügen.",
       "viewOnlyOn": "Nur-Anzeigen-Modus ist aktiv. Klicken, um Eingaben wieder zu senden.",
       "viewOnlyOff": "Nur-Anzeigen-Modus aktivieren"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Remotedesktop einrichten",
+    "guacdBuiltin": "Der Remote-Desktop ist direkt in Termix integriert, daher ist hier keine Einrichtung erforderlich.",
     "guacdIntro": "Der Remote-Desktop ist so konfiguriert, dass er Ihr eigenes guacd verwendet. Stellen Sie sicher, dass es antwortet, oder zeigen Sie Termix darauf.",
     "guacdChecking": "Suche nach guacd",
     "guacdConnected": "guacd läuft unter {{address}}",

@@ -86,6 +86,7 @@
         "record": "Neem op",
         "monitors": "Monitors",
         "softKeyboard": "Sleutelbord",
+        "paste": "Plak",
         "viewOnly": "Slegs lees"
       },
       "hints": {
@@ -109,6 +110,7 @@
       "recordRequiredLabel": "Opname (verpligtend)",
       "monitor": "Monitor {{number}}",
       "showKeyboard": "Wys sleutelbord",
+      "pasteUnavailable": "Kon nie die knipbord lees nie. Fokus op die sessie en druk jou plak-sneltoets.",
       "viewOnlyOn": "Slegs lees is aan. Klik om invoer weer te stuur",
       "viewOnlyOff": "Skakel slegs lees aan"
     },
@@ -379,6 +381,7 @@
   },
   "onboarding": {
     "guacdTitle": "Stel afgeleë bureaublad op",
+    "guacdBuiltin": "Afstandsonderhoud word ingebou in Termix, so daar is niks hier om op te stel nie.",
     "guacdIntro": "Verre lessenaar is ingestel om jou eie guacd te gebruik. Kontroleer dat dit antwoord, of wys Termix daarheen.",
     "guacdChecking": "Soek na guacd",
     "guacdConnected": "guacd loop by {{address}}",
