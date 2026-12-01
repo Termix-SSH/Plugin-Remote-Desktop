@@ -55,6 +55,33 @@ describe("getGuacamoleDisplaySize", () => {
       getGuacamoleDisplaySize(1920, 1080, "rdp", 1, undefined),
     ).toMatchObject({ width: 1920, height: 1080 });
   });
+
+  it("rounds odd RDP widths down to even and clamps to RDP monitor bounds", () => {
+    expect(getGuacamoleDisplaySize(1281, 721, "rdp", 1)).toEqual({
+      width: 1280,
+      height: 721,
+      dpi: 96,
+      pixelRatio: 1,
+    });
+    expect(getGuacamoleDisplaySize(100, 100, "rdp", 1)).toEqual({
+      width: 200,
+      height: 200,
+      dpi: 96,
+      pixelRatio: 1,
+    });
+    expect(getGuacamoleDisplaySize(9000, 9000, "rdp", 1)).toEqual({
+      width: 8192,
+      height: 8192,
+      dpi: 96,
+      pixelRatio: 1,
+    });
+    // Non-RDP protocols keep odd widths untouched.
+    expect(getGuacamoleDisplaySize(1281, 721, "vnc", 1)).toEqual({
+      width: 1281,
+      height: 721,
+      pixelRatio: 1,
+    });
+  });
 });
 
 describe("readConfiguredDimension", () => {
