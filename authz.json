@@ -114,10 +114,9 @@
       }
     },
     "WS /plugin-ws/remote-desktop/moonlight/web/api/host/stream/web_socket": {
-      "access": "user",
-      "permission": "remote-desktop.sessions",
-      "allowed": "any",
-      "note": "Moonlight Web is not set up in the test data"
+      "access": "public",
+      "expect": { "anon": "refuse" },
+      "note": "The ticket a Moonlight launch hands out is the login, so a caller without one is refused; the test data has no Moonlight PC to launch"
     }
   }
 }
