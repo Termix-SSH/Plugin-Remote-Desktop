@@ -50,6 +50,24 @@ describe("RustDesk hosts", () => {
     expect(settings.rustdeskAllowPlain).toBe(true);
   });
 
+  it("declares rustdeskAllowPlain in manifest host settings", async () => {
+    const { readFileSync } = await import("node:fs");
+    const manifest = JSON.parse(readFileSync("manifest.json", "utf8")) as {
+      contributes: {
+        settings: { host: { fields: Array<{ key: string; type: string }> } };
+      };
+    };
+    const field = manifest.contributes.settings.host.fields.find(
+      (entry) => entry.key === "rustdeskAllowPlain",
+    );
+    expect(field).toMatchObject({
+      key: "rustdeskAllowPlain",
+      type: "boolean",
+      labelKey: "settings.host.rustdeskAllowPlain.label",
+      default: false,
+    });
+  });
+
   it("imports the switch for unencrypted direct sessions", () => {
     expect(
       normalizeImportedHost({

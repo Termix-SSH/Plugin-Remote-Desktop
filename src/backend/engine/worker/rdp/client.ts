@@ -72,6 +72,29 @@ export function subjectPublicKey(spki: Buffer): Buffer {
 /** Pixels per inch to the scale factor RDP wants, in percent. */
 type DisplaySize = { width: number; height: number; dpi: number };
 
+const RDP_MIN_DIMENSION = 200;
+const RDP_MAX_DIMENSION = 8192;
+
+/**
+ * Clamps RDP monitor dimensions to the MS-RDPBCGR / MS-RDPEDISP bounds
+ * (200..8192) and rounds width down to an even number (required by servers
+ * such as GNOME Remote Desktop).
+ */
+export function clampRdpSize(
+  width: number,
+  height: number,
+): { width: number; height: number } {
+  const w = Math.max(
+    RDP_MIN_DIMENSION,
+    Math.min(RDP_MAX_DIMENSION, Math.round(width)),
+  );
+  const h = Math.max(
+    RDP_MIN_DIMENSION,
+    Math.min(RDP_MAX_DIMENSION, Math.round(height)),
+  );
+  return { width: w & ~1, height: h };
+}
+
 /** The size to ask for, or null when nothing changes. A dpi of 0 keeps the current one. */
 export function nextSize(
   current: DisplaySize,
@@ -79,8 +102,9 @@ export function nextSize(
   height: number,
   dpi: number,
 ): DisplaySize | null {
-  if (width < 200 || height < 200) return null;
-  const next = { width, height, dpi: dpi || current.dpi };
+  if (width < RDP_MIN_DIMENSION || height < RDP_MIN_DIMENSION) return null;
+  const clamped = clampRdpSize(width, height);
+  const next = { ...clamped, dpi: dpi || current.dpi };
   if (
     next.width === current.width &&
     next.height === current.height &&
@@ -226,13 +250,17 @@ export function redirectTarget(
 /** guacd's RDP parameters to the engine's config. */
 export function rdpConfig(s: Settings, layoutId: number, drive: boolean) {
   const timezone = s.get("timezone");
+  const { width, height } = clampRdpSize(
+    s.int("width", 1280),
+    s.int("height", 720),
+  );
   return {
     host: s.get("hostname"),
     username: s.get("username"),
     password: s.get("password"),
     domain: s.get("domain"),
-    width: s.int("width", 1280),
-    height: s.int("height", 720),
+    width,
+    height,
     scale: scaleFromDpi(s.int("dpi", 96)),
     security: s.get("security", "any"),
     colorDepth: s.int("color-depth", 32),
@@ -371,9 +399,9 @@ export class RdpClient implements RemoteClient, PixelSource {
       );
       return;
     }
+    const initial = clampRdpSize(s.int("width", 1280), s.int("height", 720));
     this.size = {
-      width: s.int("width", 1280),
-      height: s.int("height", 720),
+      ...initial,
       dpi: s.int("dpi", 96),
     };
     if (this.host.drive && s.bool("enable-drive")) {
@@ -707,7 +735,7 @@ export class RdpClient implements RemoteClient, PixelSource {
       this.resizeTimer = null;
       if (!this.connected || this.stopped) return;
       if (method === "display-update") {
-        if (this.rdp?.resize(width, height, scaleFromDpi(dpi))) {
+        if (this.rdp?.resize(next.width, next.height, scaleFromDpi(dpi))) {
           this.pump();
           return;
         }

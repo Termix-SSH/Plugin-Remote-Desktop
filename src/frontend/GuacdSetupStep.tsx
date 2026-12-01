@@ -61,6 +61,17 @@ export function GuacdSetupStep(_props: OnboardingStepProps) {
       ? `${status.guacd.host}:${status.guacd.port}`
       : "";
 
+  if (status?.engine === "builtin") {
+    return (
+      <div className="flex items-start gap-2.5 border border-accent-brand/40 bg-accent-brand/5 p-3">
+        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent-brand" />
+        <span className="text-xs font-medium">
+          {t("onboarding.guacdBuiltin")}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-xs text-muted-foreground">

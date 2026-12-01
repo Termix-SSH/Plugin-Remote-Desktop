@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { GuacamoleToolbar } from "../../src/frontend/GuacamoleToolbar.js";
 import type { GuacamoleDisplayHandle } from "../../src/frontend/GuacamoleDisplay.js";
@@ -18,6 +18,7 @@ function display(overrides: Partial<GuacamoleDisplayHandle> = {}) {
       sendKey: vi.fn(),
       sendMouse: vi.fn(),
       setClipboard: vi.fn(),
+      paste: vi.fn(),
       getFilesystem: () => null,
       uploadFile: async () => {},
       zoomIn: vi.fn(() => 1.25),
@@ -34,6 +35,29 @@ function display(overrides: Partial<GuacamoleDisplayHandle> = {}) {
 }
 
 describe("GuacamoleToolbar", () => {
+  it("pastes local text from the toolbar", async () => {
+    const ref = display();
+    const clipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { readText: async () => "local clipboard" },
+    });
+    try {
+      const { getByRole } = render(
+        <GuacamoleToolbar displayRef={ref} protocol="rdp" />,
+      );
+      fireEvent.click(
+        getByRole("button", { name: "remoteDesktop.toolbar.items.paste" }),
+      );
+      await waitFor(() =>
+        expect(ref.current.paste).toHaveBeenCalledWith("local clipboard"),
+      );
+    } finally {
+      if (clipboard) Object.defineProperty(navigator, "clipboard", clipboard);
+      else Reflect.deleteProperty(navigator, "clipboard");
+    }
+  });
+
   it("sends system key shortcuts and Ctrl+Alt+Del", () => {
     const ref = display();
     const sendKey = ref.current!.sendKey as ReturnType<typeof vi.fn>;

@@ -4,6 +4,7 @@ import {
   Eye,
   FolderOpen,
   Circle,
+  ClipboardPaste,
   Keyboard,
   Lock,
   LockKeyhole,
@@ -137,6 +138,13 @@ export const BUILTIN_ITEMS: ToolbarItemInfo[] = [
     icon: FolderOpen,
     hintKey: "remoteDesktop.toolbar.hints.files",
     protocols: ["rdp"],
+    source: { kind: "builtin" },
+  },
+  {
+    id: "paste",
+    titleKey: "remoteDesktop.toolbar.items.paste",
+    icon: ClipboardPaste,
+    protocols: ["rdp", "vnc", "ard", "rustdesk"],
     source: { kind: "builtin" },
   },
   {

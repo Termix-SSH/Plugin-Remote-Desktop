@@ -564,20 +564,30 @@ export function activate(app: TermixApp): void {
   app.onDispose(() => {
     disposed = true;
   });
-  void getGuacdStatus("local", { probe: false })
-    .catch(() => null)
-    .then((status) => {
-      if (disposed || status?.enabled === false) return;
-      registerHostSurfaces(app);
-      // Only an external guacd needs setting up.
-      if (status?.engine === "builtin") return;
-      app.registerOnboardingStep({
-        id: "guacd",
-        titleKey: "onboarding.guacdTitle",
-        icon: Server,
-        component: GuacdSetupStep,
-        audience: "admin",
-        section: "setup",
-      });
+  const status = () =>
+    getGuacdStatus("local", { probe: false }).catch(() => null);
+  void (async () => {
+    let known = await status();
+    if (disposed || known?.enabled === false) return;
+    registerHostSurfaces(app);
+    // Right after the plugin is turned on its backend can still be starting,
+    // so ask again before assuming an external guacd.
+    for (const wait of [1000, 2000, 4000, 8000]) {
+      if (known || disposed) break;
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      known = await status();
+    }
+    // Only an external guacd needs setting up.
+    if (disposed || known?.enabled === false || known?.engine === "builtin") {
+      return;
+    }
+    app.registerOnboardingStep({
+      id: "guacd",
+      titleKey: "onboarding.guacdTitle",
+      icon: Server,
+      component: GuacdSetupStep,
+      audience: "admin",
+      section: "setup",
     });
+  })();
 }

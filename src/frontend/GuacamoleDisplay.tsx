@@ -119,6 +119,7 @@ export interface GuacamoleDisplayHandle {
   sendKey: (keysym: number, pressed: boolean) => void;
   sendMouse: (x: number, y: number, buttonMask: number) => void;
   setClipboard: (data: string) => void;
+  paste: (text: string) => void;
   getFilesystem: () => Guacamole.Object | null;
   uploadFile: (file: File) => Promise<void>;
   zoomIn: () => number;
@@ -349,6 +350,18 @@ export const GuacamoleDisplay = forwardRef<
     [onZoomChange],
   );
 
+  const pasteLocal = useCallback((text: string, useInsert = false) => {
+    const client = clientRef.current;
+    if (!client) return;
+    const modifier = pasteModifierFor(sessionProtocolRef.current);
+    const pressed = keyboardRef.current?.pressed;
+    if (clipboardSyncRef.current.shouldSend(text)) {
+      pasteTextToRemote(client, text, modifier, pressed, useInsert);
+    } else {
+      sendPasteKeys(client, modifier, pressed, useInsert);
+    }
+  }, []);
+
   useImperativeHandle(ref, () => ({
     selectDisplay: (index: number) => {
       const client = clientRef.current;
@@ -364,6 +377,12 @@ export const GuacamoleDisplay = forwardRef<
     },
     disconnect: disconnectClient,
     isConnected: () => isReady && !hasError,
+    paste: (text) => {
+      if (isReady && !hasError) {
+        displayElementRef.current?.focus({ preventScroll: true });
+        pasteLocal(text);
+      }
+    },
     sendKey: (keysym: number, pressed: boolean) => {
       if (clientRef.current) {
         clientRef.current.sendKeyEvent(pressed ? 1 : 0, keysym);
@@ -710,19 +729,12 @@ export const GuacamoleDisplay = forwardRef<
     const displayElement = display.getElement();
     displayElementRef.current = displayElement;
 
-    const pasteLocal = (text: string) => {
-      const modifier = pasteModifierFor(sessionProtocolRef.current);
-      const pressed = keyboardRef.current?.pressed;
-      if (clipboardSyncRef.current.shouldSend(text)) {
-        pasteTextToRemote(client, text, modifier, pressed);
-      } else {
-        sendPasteKeys(client, modifier, pressed);
-      }
-    };
-
-    const pasteCatcher = createPasteCatcher(displayElement, (text) => {
-      if (clientRef.current === client) pasteLocal(text);
-    });
+    const pasteCatcher = createPasteCatcher(
+      displayElement,
+      (text, useInsert) => {
+        if (clientRef.current === client) pasteLocal(text, useInsert);
+      },
+    );
 
     if (displayRef.current) {
       displayRef.current.innerHTML = "";
@@ -747,7 +759,7 @@ export const GuacamoleDisplay = forwardRef<
       (event) => {
         if (isPasteShortcut(event)) {
           event.stopImmediatePropagation();
-          pasteCatcher.capture();
+          pasteCatcher.capture(event.key === "Insert");
         }
       },
       true,
@@ -997,6 +1009,7 @@ export const GuacamoleDisplay = forwardRef<
     onDisconnect,
     onError,
     refreshKeyboardHandlers,
+    pasteLocal,
     rescaleDisplay,
     connectionConfig.protocol,
     connectionConfig.type,

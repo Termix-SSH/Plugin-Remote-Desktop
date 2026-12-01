@@ -70,6 +70,31 @@ describe("rdpConfig", () => {
     });
   });
 
+  it("rounds odd widths down to even and clamps monitor dimensions", () => {
+    const odd = rdpConfig(
+      new Settings({ width: "1365", height: "769" }),
+      0x409,
+      false,
+    );
+    expect(odd.width).toBe(1364);
+    expect(odd.height).toBe(769);
+
+    const clamped = rdpConfig(
+      new Settings({ width: "50", height: "9999" }),
+      0x409,
+      false,
+    );
+    expect(clamped.width).toBe(200);
+    expect(clamped.height).toBe(8192);
+
+    expect(
+      nextSize({ width: 1280, height: 720, dpi: 96 }, 1281, 720, 96),
+    ).toBeNull();
+    expect(
+      nextSize({ width: 1280, height: 720, dpi: 96 }, 1283, 720, 96),
+    ).toEqual({ width: 1282, height: 720, dpi: 96 });
+  });
+
   it("maps console and RemoteApp", () => {
     const config = rdpConfig(
       new Settings({

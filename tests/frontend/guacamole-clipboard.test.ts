@@ -65,6 +65,26 @@ describe("Guacamole clipboard paste", () => {
     ]);
   });
 
+  it("recognizes Shift+Insert and preserves the remote paste shortcut", () => {
+    expect(
+      isPasteShortcut({
+        key: "Insert",
+        shiftKey: true,
+        altKey: false,
+        ctrlKey: false,
+        metaKey: false,
+      }),
+    ).toBe(true);
+    const sendKeyEvent = vi.fn();
+    sendPasteKeys({ sendKeyEvent }, pasteModifierFor("rdp"), {}, true);
+    expect(sendKeyEvent.mock.calls).toEqual([
+      [1, 0xffe1],
+      [1, 0xff63],
+      [0, 0xff63],
+      [0, 0xffe1],
+    ]);
+  });
+
   it.each([
     [0xffe3, 0xffe3],
     [0xffe3, 0xffe4],
