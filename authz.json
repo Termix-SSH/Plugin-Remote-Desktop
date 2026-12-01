@@ -114,10 +114,8 @@
       }
     },
     "WS /plugin-ws/remote-desktop/moonlight/web/api/host/stream/web_socket": {
-      "access": "user",
-      "permission": "remote-desktop.sessions",
-      "allowed": "any",
-      "note": "Moonlight Web is not set up in the test data"
+      "access": "public",
+      "note": "The ticket a Moonlight launch hands out lets it in; without one every caller gets 403"
     }
   }
 }
