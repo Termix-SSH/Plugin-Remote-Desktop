@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.5
+
+### Fixed
+
+- Switching back to a RustDesk monitor resumes its picture
+
 ## 1.4.4
 
 ### Added

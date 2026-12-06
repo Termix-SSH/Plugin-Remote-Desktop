@@ -340,6 +340,7 @@ describe("RustDeskClient", () => {
     client.key(0x63, true);
     client.mouse(100, 50, 1);
     client.argument("rustdesk-display", "1");
+    client.argument("rustdesk-display", "0");
     client.clipboard("to peer");
     await until(() => world.peerMessages.some((m) => m.has(MSG.clipboard)));
     const keys = world.peerMessages
@@ -355,6 +356,11 @@ describe("RustDeskClient", () => {
     expect(mice[0].sint(2)).toBe(100);
     const misc = world.peerMessages.find((m) => m.has(MSG.misc))!;
     expect(misc.message(MSG.misc)!.message(5)!.int(1)).toBe(1);
+    const subscriptions = world.peerMessages.flatMap((m) => {
+      const capture = m.message(MSG.misc)?.message(30);
+      return capture ? [Array.from(capture.bytes(3))] : [];
+    });
+    expect(subscriptions).toEqual([[1], [0]]);
     const clip = world.peerMessages.find((m) => m.has(MSG.clipboard))!;
     expect(clip.message(MSG.clipboard)!.string(2)).toBe("to peer");
   });

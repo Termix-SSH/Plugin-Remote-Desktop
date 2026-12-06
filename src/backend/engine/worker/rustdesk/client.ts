@@ -18,6 +18,7 @@ import {
   readVideoFrame,
   refreshVideo,
   switchDisplay,
+  captureDisplay,
   type Decodings,
   type DisplayInfo,
   type VideoCodec,
@@ -595,6 +596,7 @@ export class RustDeskClient implements RemoteClient {
       return;
     }
     this.send(switchDisplay(index));
+    this.send(captureDisplay(index));
   }
 
   stop(): void {
