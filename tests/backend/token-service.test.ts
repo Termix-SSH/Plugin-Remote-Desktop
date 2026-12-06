@@ -106,6 +106,7 @@ describe("GuacamoleTokenService", () => {
 
     expect(decrypted?.connection.type).toBe("vnc");
     expect(decrypted?.connection.settings).toMatchObject({
+      cursor: "local",
       hostname: "mac.example.test",
       username: "alice",
       password: "secret",

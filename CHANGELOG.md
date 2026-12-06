@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Apple Remote Desktop shows the server cursor with a dot while no cursor is available
 - Switching back to a RustDesk monitor resumes its picture
 
 ## 1.4.4
