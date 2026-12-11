@@ -29,6 +29,7 @@ import {
   DropdownMenuTrigger,
   cn,
   useConfirm,
+  readFromClipboard,
 } from "@termix-ssh/plugin-sdk/ui";
 import { toast } from "sonner";
 import { signOutOfWindows, useSessionRecording } from "./session-actions.ts";
@@ -366,10 +367,9 @@ export const GuacamoleToolbar: React.FC<GuacamoleToolbarProps> = ({
       releaseLatched();
       void (async () => {
         try {
-          const text = window.electronClipboard
-            ? await window.electronClipboard.readText()
-            : await navigator.clipboard.readText();
-          if (text && displayRef.current === display) display.paste(text);
+          const text = await readFromClipboard();
+          if (!text) throw new Error();
+          if (displayRef.current === display) display.paste(text);
         } catch {
           toast.error(t("remoteDesktop.toolbar.pasteUnavailable"));
         }

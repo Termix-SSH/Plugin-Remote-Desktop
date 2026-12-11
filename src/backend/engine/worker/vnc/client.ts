@@ -256,9 +256,7 @@ export class VncClient implements RemoteClient, Framebuffer {
 
   start(): void {
     this.readOnly = this.host.settings.bool("read-only");
-    if (this.host.settings.get("cursor", "remote") !== "local") {
-      this.host.display.cursorDot();
-    }
+    this.host.display.cursorDot();
     this.connect();
   }
 
@@ -729,7 +727,7 @@ export class VncClient implements RemoteClient, Framebuffer {
         case ENC.CURSOR: {
           if (rect.w === 0 || rect.h === 0) {
             await decodeCursor(r, rect, this.format);
-            display.cursorHidden();
+            display.cursorDot();
             break;
           }
           const rgba = await decodeCursor(r, rect, this.format);

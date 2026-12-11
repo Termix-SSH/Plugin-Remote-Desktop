@@ -338,7 +338,7 @@ export class GuacamoleTokenService {
       hostname,
       username,
       password,
-      options,
+      { ...options, cursor: options.cursor === "remote" ? "remote" : "local" },
       recording,
       termixMeta,
       owner,

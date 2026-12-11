@@ -99,11 +99,14 @@ export async function listDirectory(
     let text = "";
     reader.ontext = (chunk: string) => {
       text += chunk;
+      stream.sendAck("OK", Guacamole.Status.Code.SUCCESS);
     };
     reader.onend = () => {
       clearTimeout(timeout);
       resolve(text);
     };
+    // guacd sends nothing until the stream is acknowledged.
+    stream.sendAck("OK", Guacamole.Status.Code.SUCCESS);
   });
 
   return parseDirectoryIndex(json, path);
@@ -122,6 +125,7 @@ export async function downloadFile(
   const blob = await new Promise<Blob>((resolve) => {
     const reader = new Guacamole.BlobReader(stream, mimetype);
     reader.onend = () => resolve(reader.getBlob());
+    stream.sendAck("OK", Guacamole.Status.Code.SUCCESS);
   });
 
   return { blob, filename: basename(path) };

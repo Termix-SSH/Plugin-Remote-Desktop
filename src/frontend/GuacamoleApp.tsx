@@ -223,7 +223,10 @@ const GuacamoleAppInner = React.forwardRef<
 ) {
   const { t } = useTranslation();
   const { addLog, clearLogs } = useConnectionLog();
-  const [token, setToken] = useState<string | null>(null);
+  const [token, setToken] = useState<{
+    value: string;
+    origin: ConnectionOrigin;
+  } | null>(null);
   const [guacamoleConnectionId, setGuacamoleConnectionId] = useState<
     string | null
   >(null);
@@ -372,14 +375,16 @@ const GuacamoleAppInner = React.forwardRef<
     let resolvedOrigin: ConnectionOrigin = "local";
 
     if (isElectron()) {
+      const defaultRemote = await remoteByDefault();
       resolvedOrigin = await resolveConnectionOrigin(
         { connectionOrigin: hostConfig.connectionOrigin },
-        { defaultRemote: await remoteByDefault() },
+        { defaultRemote },
       );
-      if (resolvedOrigin === "remote") {
-        if (!(await linkedServerUrl())) {
+      if (resolvedOrigin === "remote" && !(await linkedServerUrl())) {
+        if (hostConfig.connectionOrigin === "remote" || defaultRemote) {
           throw new Error(t("errors.remoteServerRequired"));
         }
+        resolvedOrigin = "local";
       }
       if (stale()) return false;
     }
@@ -458,7 +463,7 @@ const GuacamoleAppInner = React.forwardRef<
           ? { id: result.termixConnectId, origin: resolvedOrigin }
           : null,
       );
-      setToken(result.token);
+      setToken({ value: result.token, origin: resolvedOrigin });
       if (hostId !== 0) {
         logActivity(resolvedProtocolForConnect, hostId, hostName).catch(
           () => {},
@@ -776,13 +781,13 @@ const GuacamoleAppInner = React.forwardRef<
             />
           )}
           <GuacamoleDisplay
-            key={token}
+            key={token.value}
             ref={displayRef}
             connectionConfig={{
-              token,
+              token: token.value,
               protocol: resolvedProtocol,
               type: resolvedProtocol,
-              connectionOrigin: hostConfig.connectionOrigin,
+              connectionOrigin: token.origin,
               width: configuredWidth,
               rdpAutoResize: hostConfig.rdpAutoResize,
               height: configuredHeight,

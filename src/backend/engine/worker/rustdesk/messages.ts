@@ -43,6 +43,7 @@ export const MISC = {
   refreshVideo: 10,
   restartRemoteDevice: 14,
   changeResolution: 24,
+  captureDisplays: 30,
   refreshVideoDisplay: 31,
 } as const;
 
@@ -362,6 +363,15 @@ export function refreshVideo(): Uint8Array {
 export function switchDisplay(display: number): Uint8Array {
   return misc(
     new PbWriter().message(MISC.switchDisplay, new PbWriter().uint(1, display)),
+  );
+}
+
+export function captureDisplay(display: number): Uint8Array {
+  return misc(
+    new PbWriter().message(
+      MISC.captureDisplays,
+      new PbWriter().packed(3, [display]),
+    ),
   );
 }
 

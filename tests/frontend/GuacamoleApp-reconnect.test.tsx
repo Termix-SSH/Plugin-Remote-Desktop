@@ -10,6 +10,7 @@ import {
 import GuacamoleApp from "../../src/frontend/GuacamoleApp";
 
 const state = vi.hoisted(() => ({
+  desktop: false,
   settings: {} as Record<string, unknown>,
   connect: undefined as undefined | (() => Promise<void>),
   retry: vi.fn(),
@@ -41,7 +42,9 @@ vi.mock("@termix-ssh/plugin-sdk/frontend", async (importOriginal) => ({
 }));
 vi.mock("@termix-ssh/plugin-sdk/ui", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  isElectron: () => false,
+  isElectron: () => state.desktop,
+  resolveConnectionOrigin: async () => "remote",
+  linkedServerUrl: async () => null,
   ConnectionLogProvider: ({ children }: { children: React.ReactNode }) =>
     children,
   useConnectionLog: () => ({
@@ -69,14 +72,16 @@ vi.mock("../../src/frontend/GuacamoleDisplay.tsx", () => ({
   GuacamoleDisplay: ({
     onLost,
     onConnect,
+    connectionConfig,
   }: {
+    connectionConfig: { connectionOrigin: string };
     onLost: () => void;
     onConnect: () => void;
   }) => (
-    <>
+    <div data-testid="display" data-origin={connectionConfig.connectionOrigin}>
       <button onClick={onConnect}>Connected</button>
       <button onClick={onLost}>Lose session</button>
-    </>
+    </div>
   ),
 }));
 vi.mock("../../src/frontend/GuacamoleToolbar.tsx", () => ({
@@ -88,6 +93,7 @@ vi.mock("../../src/frontend/GuacamoleFileBrowser.tsx", () => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
+  state.desktop = false;
   state.settings = { enableRdp: true };
   state.token.mockResolvedValue({ token: "test-token" });
   state.retry.mockImplementation(() => {
@@ -103,6 +109,15 @@ async function connect(protocol: "rdp" | "vnc" = "rdp") {
 }
 
 describe("RDP automatic reconnection", () => {
+  it("opens a default host locally when its frame cannot reach the linked server", async () => {
+    state.desktop = true;
+    await connect();
+    expect(state.token.mock.calls[0][1]).toBe("local");
+    expect(screen.getByTestId("display").getAttribute("data-origin")).toBe(
+      "local",
+    );
+  });
+
   it.each([undefined, true])(
     "preserves automatic reconnect when the setting is %s",
     async (value) => {

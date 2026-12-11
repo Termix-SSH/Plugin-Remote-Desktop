@@ -146,13 +146,20 @@ describe("VncClient", () => {
     });
     servers.push(server);
     const port = (server.address() as AddressInfo).port;
-    const { h, display, ready, raw } = host(port);
+    const { h, display, ready, raw } = host(port, { cursor: "local" });
     const client = new VncClient(h);
     clients.push(client);
     client.start();
     await ready;
     expect(display.resize).toHaveBeenCalledWith(4, 2);
     expect(display.cursorDot).toHaveBeenCalled();
+
+    const emptyCursor = Buffer.alloc(16);
+    emptyCursor.writeUInt16BE(1, 2);
+    emptyCursor.writeInt32BE(-239, 12);
+    serverSocket.write(emptyCursor);
+    await until(() => display.cursorDot.mock.calls.length === 2);
+    expect(display.cursorDot).toHaveBeenCalledTimes(2);
 
     // Raw rect, then ExtendedDesktopSize to 8x4.
     const update = Buffer.alloc(4 + 12 + 4 * 4 + 12 + 4 + 16);
